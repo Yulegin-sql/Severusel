@@ -13,9 +13,9 @@
 
 ## Скриншоты
 
-![Игра на широком экране](screenshots/desktop.png)
+![Игра на широком экране](screenshots/desktop-reset.png)
 
-![Игра на экране шириной 360 пикселей](screenshots/mobile.png)
+![Игра на экране шириной 360 пикселей](screenshots/mobile-reset.png)
 
 ## Устройство
 
