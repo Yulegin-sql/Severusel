@@ -8,6 +8,16 @@ const missions = [
 const directions = ["север", "восток", "юг", "запад"];
 const get = (id) => document.getElementById(id);
 const board = get("board");
+const reward = get("reward");
+const wish = get("wish");
+const unwrap = get("unwrap");
+const wishes = [
+  "Пусть этой зимой всё важное складывается с первого раза, а на любимые дела остаётся время.",
+  "Пусть в новом году найдётся время на тот проект, который давно хочется начать.",
+  "Пусть даже в самую сильную метель рядом будут люди, с которыми тепло.",
+  "Желаем ясных мыслей, снежных выходных и побольше поводов гордиться собой.",
+  "Пусть новый год принесёт хороший сигнал, крепкий чай и удачные релизы."
+];
 let mission = 0;
 let masks = [];
 let tiles = [];
@@ -105,11 +115,15 @@ function render() {
     : (count ? "Сигнал проходит. Проверь ответвления." : "Станция ждёт подключения.");
   if (get("status").textContent !== status) get("status").textContent = status;
   get("next").hidden = !complete;
+  get("show-reward").hidden = !(complete && last);
   get("next").textContent = last ? "Начать новую смену" : "Следующий сектор";
 }
 
 function start(index) {
   mission = index;
+  wish.hidden = true;
+  wish.textContent = "";
+  unwrap.hidden = false;
   const current = missions[mission];
   turns = 0;
   masks = makeField(current);
@@ -136,6 +150,7 @@ function start(index) {
       masks[position] = rotate(masks[position]);
       turns++;
       render();
+      if (complete && mission === missions.length - 1) reward.showModal();
     });
     return tile;
   });
@@ -147,5 +162,12 @@ get("reset").addEventListener("click", () => start(mission));
 get("next").addEventListener("click", () => {
   start((mission + 1) % missions.length);
   tiles[0].focus();
+});
+get("show-reward").addEventListener("click", () => reward.showModal());
+unwrap.addEventListener("click", () => {
+  wish.textContent = wishes[Math.floor(Math.random() * wishes.length)];
+  wish.hidden = false;
+  get("reward").querySelector("form button").focus();
+  unwrap.hidden = true;
 });
 start(0);

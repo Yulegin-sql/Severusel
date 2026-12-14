@@ -6,7 +6,7 @@ header,footer{display:flex;justify-content:space-between;gap:12px;padding:17px 0
 .identity{color:var(--mint)}.identity i,.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#738c96;margin-right:7px}
 .identity i,.dot.live{background:var(--mint);box-shadow:0 0 10px #9ff5ce66}.dot.source{background:var(--amber)}
 .intro{padding:36px 0 26px}.intro p:last-child{color:var(--muted);margin:12px 0 0}.eyebrow{font:700 11px/1.45 ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--mint);margin:0 0 7px}
-h1,h2{margin:0;line-height:1.04}h1{font-size:clamp(43px,8vw,82px);letter-spacing:-.075em}h2{font-size:22px;letter-spacing:-.035em}
+h1,h2{margin:0;line-height:1.04}h1{font-size:clamp(43px,8vw,82px);letter-spacing:-.025em}h2{font-size:22px;letter-spacing:-.035em}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:16px;align-items:start}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
@@ -23,3 +23,10 @@ progress{width:100%;height:9px;accent-color:var(--mint)}.status{min-height:48px;
 footer{margin-top:18px;border-top:1px solid var(--line);border-bottom:0}
 @media(max-width:740px){.layout{grid-template-columns:1fr}.intro{padding:25px 0 19px}.panel{padding:13px}.field{min-width:0}}
 [hidden]{display:none!important}
+#reward{width:min(calc(100% - 32px),430px);padding:24px;border:1px solid #52796f;border-radius:17px;background:var(--panel);color:var(--ink);box-shadow:0 24px 75px #0008}
+#reward::backdrop{background:#071015c9}
+#reward h2{font-size:30px}
+#reward form{margin-top:16px}
+#unwrap{border:0;border-radius:8px;background:var(--mint);color:#112a23;padding:9px 14px;font-weight:750}
+#wish{background:#203b39;border:1px solid #487969;border-radius:8px;padding:12px;color:var(--mint)}
+#show-reward{width:100%;margin-top:8px}
